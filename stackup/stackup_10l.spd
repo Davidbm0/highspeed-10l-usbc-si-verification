@@ -1,0 +1,56 @@
+Title - PowerSI/Topology stackup for 10L board (TIE+ 10th edition stackup)
+* Stackup generat din tabelul "10L PCB Stack-up" (Dk/Df specificate la 1GHz)
+* 10 straturi cupru + 9 dielectrici + 2 solder mask
+* grosimi in microni (u), conductivitate cupru 5.8e7 S/m
+* Overlay (prepreg neacoperit) = Medium01 / Medium10 cu Dk 3.5 (solder resist din tabel)
+
+.MaterialFileName "C:\Cadence\SPB_24.1\library\material\Material_Models_Default.txt"
+
+* ---- TOP ----
+Medium01 Thickness = 2.500000e+001u   Permittivity = 3.500000e+000 LossTangent = 3.000000e-002
+Signal_top Thickness = 4.600000e+001u   Conductivity = 5.800000e+007 Width = 1.524000e+002u    Color = 0x00A000 Permittivity = 3.500000e+000 LossTangent = 3.000000e-002
+Medium12 Thickness = 7.000000e+001u   Permittivity = 4.000000e+000 LossTangent = 2.000000e-002
+Plane02 Thickness = 3.500000e+001u   Conductivity = 5.800000e+007  Color = 0xA00000 Permittivity = 4.000000e+000 LossTangent = 2.000000e-002
+Medium23 Thickness = 7.600000e+001u   Permittivity = 4.100000e+000 LossTangent = 2.000000e-002
+Signal03 Thickness = 3.500000e+001u   Conductivity = 5.800000e+007 Width = 1.270000e+002u    Color = blue Permittivity = 4.100000e+000 LossTangent = 2.000000e-002
+Medium34 Thickness = 1.370000e+002u   Permittivity = 4.000000e+000 LossTangent = 2.000000e-002
+Plane04 Thickness = 3.500000e+001u   Conductivity = 5.800000e+007  Color = 0x0080A0 Permittivity = 4.000000e+000 LossTangent = 2.000000e-002
+Medium45 Thickness = 1.520000e+002u   Permittivity = 4.200000e+000 LossTangent = 2.000000e-002
+Signal05 Thickness = 3.500000e+001u   Conductivity = 5.800000e+007 Width = 1.270000e+002u    Color = 0x0000A0 Permittivity = 4.200000e+000 LossTangent = 2.000000e-002
+Medium56 Thickness = 2.500000e+002u   Permittivity = 4.000000e+000 LossTangent = 2.000000e-002
+Plane06 Thickness = 3.500000e+001u   Conductivity = 5.800000e+007  Color = 0x0080FF Permittivity = 4.000000e+000 LossTangent = 2.000000e-002
+Medium67 Thickness = 1.520000e+002u   Permittivity = 4.200000e+000 LossTangent = 2.000000e-002
+Plane07 Thickness = 3.500000e+001u   Conductivity = 5.800000e+007  Color = 0x96FFFF Permittivity = 4.200000e+000 LossTangent = 2.000000e-002
+Medium78 Thickness = 1.370000e+002u   Permittivity = 4.000000e+000 LossTangent = 2.000000e-002
+Signal08 Thickness = 3.500000e+001u   Conductivity = 5.800000e+007 Width = 1.270000e+002u    Color = darkgreen Permittivity = 4.000000e+000 LossTangent = 2.000000e-002
+Medium89 Thickness = 7.600000e+001u   Permittivity = 4.100000e+000 LossTangent = 2.000000e-002
+Plane09 Thickness = 3.500000e+001u   Conductivity = 5.800000e+007  Color = 0xFF9600 Permittivity = 4.100000e+000 LossTangent = 2.000000e-002
+Medium910 Thickness = 7.000000e+001u   Permittivity = 4.000000e+000 LossTangent = 2.000000e-002
+Signal_bottom Thickness = 4.600000e+001u   Conductivity = 5.800000e+007 Width = 1.524000e+002u    Color = 0xFFFF96 Permittivity = 3.500000e+000 LossTangent = 3.000000e-002
+* ---- BOTTOM ----
+Medium10 Thickness = 2.500000e+001u   Permittivity = 3.500000e+000 LossTangent = 3.000000e-002
+
+* Mapare slide -> Sigrity (grosimi verificate, total board = 1.542 mm):
+*  L1  TOP     46um 1oz  = Signal_top
+*  L2  GND_1   35um      = Plane02
+*  L3  SIG_1   35um      = Signal03
+*  L4  GND_2   35um      = Plane04
+*  L5  SIG_2   35um      = Signal05
+*  L6  PWR_1   35um      = Plane06
+*  L7  GND_3   35um      = Plane07
+*  L8  SIG_3   35um      = Signal08
+*  L9  GND_4   35um      = Plane09
+*  L10 BOT     46um      = Signal_bottom
+
+.NetList
+	GND_1 -> GroundNets Color = green
+	GND_2 -> GroundNets Color = green
+	GND_3 -> GroundNets Color = green
+	GND_4 -> GroundNets Color = green
+	PWR_1 -> PowerNets||DropShape Color = 0x9E0420
+	SIG_1 Color = 0x017477
+	SIG_2 Color = 0x00B359
+	SIG_3 Color = 0x00B3B3
+.EndNetList
+
+.End

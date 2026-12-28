@@ -1,0 +1,20 @@
+# Exclude third-party vendor/EDA databases, binaries, and large logs
+*.cvg
+*.tgz
+*.zip
+*.dll
+*.so
+*.ibs
+*.ami
+*.s4p
+*.s12p
+*.s2p
+*.raw
+*.log
+Rx_Getwave_*.txt
+Tx_Getwave_*.txt
+ipc2581/
+odbpp/
+__pycache__/
+.venv/
+.DS_Store
